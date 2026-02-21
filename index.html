@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HELLGATE — Doom-style FPS</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="start-screen">
+    <h1>HELLGATE</h1>
+    <p class="tagline">Enter the maze. Survive the demons.</p>
+    <button id="start-btn">START GAME</button>
+    <div class="controls">
+      <p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> Move / Look</p>
+      <p><kbd>Mouse</kbd> Look</p>
+      <p><kbd>Click</kbd> Shoot</p>
+      <p><kbd>R</kbd> Reload</p>
+    </div>
+  </div>
+
+  <div id="game-container">
+    <canvas id="game-canvas"></canvas>
+    <div id="hud">
+      <div class="hud-top">
+        <span id="health"><span class="value">100</span>% HEALTH</span>
+        <span id="ammo"><span class="value">30</span> / 30</span>
+      </div>
+      <div id="crosshair"></div>
+      <div class="hud-bottom">
+        <div id="weapon">SHOTGUN</div>
+        <div id="message"></div>
+      </div>
+    </div>
+    <div id="muzzle-flash"></div>
+  </div>
+
+  <div id="game-over">
+    <h2>YOU DIED</h2>
+    <p>The demons have claimed another soul.</p>
+    <button id="restart-btn">TRY AGAIN</button>
+  </div>
+
+  <div id="victory">
+    <h2>VICTORY</h2>
+    <p>You have cleared the hellgate. For now.</p>
+    <button id="victory-restart">PLAY AGAIN</button>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --blood: #8b0000;
+  --rust: #b22222;
+  --metal: #2a2a2a;
+  --amber: #ff8c00;
+  --shadow: #0a0a0a;
+}
+
+body {
+  background: #0a0a0a;
+  color: #ccc;
+  font-family: 'Share Tech Mono', monospace;
+  overflow: hidden;
+  cursor: none;
+  user-select: none;
+}
+
+#start-screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, #1a0a0a 0%, #0a0505 50%, #000 100%);
+  z-index: 10;
+}
+
+#start-screen h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  font-weight: 900;
+  color: var(--blood);
+  text-shadow: 0 0 30px rgba(139, 0, 0, 0.8), 0 0 60px rgba(139, 0, 0, 0.4);
+  letter-spacing: 0.2em;
+  margin-bottom: 0.5rem;
+}
+
+.tagline {
+  font-size: 1rem;
+  color: #666;
+  margin-bottom: 2rem;
+  letter-spacing: 0.15em;
+}
+
+#start-btn {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.2rem;
+  padding: 1rem 2.5rem;
+  background: linear-gradient(180deg, var(--rust), var(--blood));
+  border: 2px solid var(--amber);
+  color: #fff;
+  cursor: pointer;
+  letter-spacing: 0.2em;
+  transition: transform 0.1s, box-shadow 0.2s;
+}
+
+#start-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(255, 140, 0, 0.5);
+}
+
+.controls {
+  margin-top: 2.5rem;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.controls p {
+  margin: 0.4rem 0;
+}
+
+.controls kbd {
+  display: inline-block;
+  padding: 0.2em 0.5em;
+  background: #222;
+  border: 1px solid #444;
+  border-radius: 2px;
+  margin-right: 0.3em;
+}
+
+/* Game container */
+#game-container {
+  position: fixed;
+  inset: 0;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  background: #000;
+}
+
+#game-container.active {
+  display: flex;
+}
+
+#game-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* HUD */
+#hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  display: none;
+}
+
+#hud.active {
+  display: block;
+}
+
+.hud-top {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  right: 1rem;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: var(--amber);
+  text-shadow: 0 0 10px rgba(255, 140, 0, 0.5);
+}
+
+#health .value { color: #0f0; }
+#ammo .value { color: #ff0; }
+
+#crosshair {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 140, 0, 0.9);
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: 0 0 8px rgba(255, 140, 0, 0.5);
+}
+
+.hud-bottom {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 1rem;
+  right: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+#weapon {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1rem;
+  color: #888;
+  letter-spacing: 0.2em;
+}
+
+#message {
+  font-size: 0.85rem;
+  color: var(--amber);
+  min-height: 1.2em;
+}
+
+#muzzle-flash {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(255, 200, 100, 0.4) 0%, transparent 60%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.05s;
+}
+
+#muzzle-flash.flash {
+  opacity: 1;
+}
+
+/* Game over / Victory */
+#game-over,
+#victory {
+  position: fixed;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.9);
+  z-index: 20;
+}
+
+#game-over.active,
+#victory.active {
+  display: flex;
+}
+
+#game-over h2,
+#victory h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+#game-over h2 { color: var(--blood); text-shadow: 0 0 20px var(--blood); }
+#victory h2 { color: var(--amber); text-shadow: 0 0 20px var(--amber); }
+
+#game-over p,
+#victory p {
+  color: #666;
+  margin-bottom: 2rem;
+}
+
+#game-over button,
+#victory button {
+  font-family: 'Orbitron', sans-serif;
+  padding: 0.8rem 2rem;
+  background: var(--metal);
+  border: 2px solid #555;
+  color: #ccc;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+#game-over button:hover,
+#victory button:hover {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+body.menu-cursor {
+  cursor: default;
+}
+
+body.menu-cursor #game-container,
+body.menu-cursor #hud {
+  display: none !important;
+}
